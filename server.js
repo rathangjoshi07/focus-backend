@@ -6,6 +6,7 @@ const fs = require('fs');
 const path = require('path');
 require('dotenv').config();
 const express = require('express');
+const cors = require('cors');
 const webpush = require('web-push');
 
 const DB_FILE = path.join(__dirname, 'db.json');
@@ -61,6 +62,7 @@ webpush.setVapidDetails(
 // ---------- App ----------
 
 const app = express();
+app.use(cors());
 app.use(express.json());
 
 // Give the frontend the public key so it can subscribe via the Push API.

@@ -8,6 +8,7 @@
     "generate-vapid-keys": "node -e \"console.log(require('web-push').generateVAPIDKeys())\""
   },
   "dependencies": {
+    "cors": "^2.8.6",
     "dotenv": "^17.4.2",
     "express": "^4.19.2",
     "web-push": "^3.6.7"
