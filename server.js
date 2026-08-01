@@ -29,11 +29,19 @@ function saveDb(db) {
 // VAPID keys identify this server to push services. They only need to be
 // generated ONCE - if you regenerate them, every subscription saved by the
 // frontend (which is tied to the old public key) becomes invalid and users
-// must re-subscribe. So: generate once, store in db.json, and reuse forever.
+// must re-subscribe. So: prefer VAPID_PUBLIC_KEY/VAPID_PRIVATE_KEY from the
+// environment (stable across restarts/deploys); only fall back to
+// generating (and caching in db.json) for local dev convenience.
 
 let db = loadDb();
 
-if (!db.vapidKeys) {
+if (process.env.VAPID_PUBLIC_KEY && process.env.VAPID_PRIVATE_KEY) {
+  db.vapidKeys = {
+    publicKey: process.env.VAPID_PUBLIC_KEY,
+    privateKey: process.env.VAPID_PRIVATE_KEY,
+  };
+  console.log('\nUsing VAPID keys from environment variables.\n');
+} else if (!db.vapidKeys) {
   db.vapidKeys = webpush.generateVAPIDKeys();
   saveDb(db);
   console.log('\nGenerated new VAPID keys (saved to db.json). Keep the private key secret!\n');
